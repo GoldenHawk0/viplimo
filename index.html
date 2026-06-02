@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIP Limo — Luxury Chauffeured Transportation | Toronto</title>
+  <meta name="description" content="Toronto's premier luxury limousine service. Book your chauffeured ride in style.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="mainNav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">VIP LIMO</a>
+    <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="fleet.html">Fleet</a></li>
+      <li><a href="booking.html">Book a Ride</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="booking.html" class="nav__cta">Reserve Now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__overlay"></div>
+  <div class="hero__content">
+    <p class="hero__eyebrow">Toronto’s Premier Chauffeured Service</p>
+    <h1 class="hero__title">Arrive in<br><em>Absolute Luxury</em></h1>
+    <p class="hero__subtitle">Discreet. Punctual. Impeccable.</p>
+    <a href="booking.html" class="btn btn--gold btn--lg">Reserve Your Ride</a>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="container">
+    <div class="features__grid">
+      <div class="feature">
+        <div class="feature__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+        </div>
+        <h3>Professional Chauffeurs</h3>
+        <p>Fully licensed, background-checked drivers with years of VIP experience.</p>
+      </div>
+      <div class="feature">
+        <div class="feature__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Always On Time</h3>
+        <p>We track your flight and monitor traffic to ensure perfect timing, every time.</p>
+      </div>
+      <div class="feature">
+        <div class="feature__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        </div>
+        <h3>Luxury Fleet</h3>
+        <p>From executive sedans to spacious SUVs — a perfect vehicle for every occasion.</p>
+      </div>
+      <div class="feature">
+        <div class="feature__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <h3>24 / 7 Service</h3>
+        <p>Round-the-clock availability for bookings, support, and on-road assistance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLEET PREVIEW -->
+<section class="section section--dark">
+  <div class="container">
+    <div class="section__header">
+      <p class="section__eyebrow">Our Fleet</p>
+      <h2>Every Journey, Perfectly Appointed</h2>
+      <p class="section__lead">Choose from our handpicked collection of the world’s finest chauffeured vehicles.</p>
+    </div>
+    <div class="fleet-preview" id="fleetPreview">
+      <div class="loading-state">Loading fleet…</div>
+    </div>
+    <div class="section__cta">
+      <a href="fleet.html" class="btn btn--outline">View Full Fleet</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <div class="section__header">
+      <p class="section__eyebrow">Client Experiences</p>
+      <h2>Trusted by Discerning Travellers</h2>
+    </div>
+    <div class="testimonials">
+      <div class="testimonial">
+        <p class="testimonial__text">&ldquo;Absolutely flawless from start to finish. The Escalade was immaculate, and the chauffeur was waiting when we landed. This is the only way to travel.&rdquo;</p>
+        <p class="testimonial__author">&#8212; James R., Toronto</p>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial__text">&ldquo;Used VIP Limo for our wedding party. Every detail was perfect. Our guests were thoroughly impressed.&rdquo;</p>
+        <p class="testimonial__author">&#8212; Sophie &amp; Daniel M.</p>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial__text">&ldquo;Corporate travel has never been easier. Reliable, professional, and the Mercedes S-Class is an experience in itself.&rdquo;</p>
+        <p class="testimonial__author">&#8212; Catherine L., CFO</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="container">
+    <h2>Ready to Experience the Difference?</h2>
+    <p>Reserve your luxury ride in minutes. Available 24/7.</p>
+    <a href="booking.html" class="btn btn--gold btn--lg">Book Your Ride</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <span class="footer__logo">VIP LIMO</span>
+        <p>Toronto’s premier luxury chauffeured transportation service.</p>
+      </div>
+      <div class="footer__links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="fleet.html">Our Fleet</a></li>
+          <li><a href="booking.html">Book a Ride</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="about.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer__contact">
+        <h4>Contact</h4>
+        <p>Toronto, Ontario, Canada</p>
+        <p><a href="tel:+14165550100">+1 (416) 555-0100</a></p>
+        <p><a href="mailto:reservations@viplimo.ca">reservations@viplimo.ca</a></p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2025 VIP Limo. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+  // Load fleet preview (first 4 vehicles)
+  fetch('/api/vehicles?limit=4')
+    .then(r => r.json())
+    .then(data => {
+      const container = document.getElementById('fleetPreview');
+      if (!data.vehicles || !data.vehicles.length) { container.innerHTML = ''; return; }
+      container.innerHTML = data.vehicles.map(v => `
+        <div class="vehicle-card">
+          <div class="vehicle-card__img">
+            ${v.image_filename ? `<img src="/assets/img/${v.image_filename}" alt="${v.name}" loading="lazy">` : '<div class="vehicle-card__img-placeholder"></div>'}
+          </div>
+          <div class="vehicle-card__body">
+            <span class="vehicle-card__category">${v.category}</span>
+            <h3>${v.name}</h3>
+            <p>${v.short_description}</p>
+            <div class="vehicle-card__meta">
+              <span>👥 Up to ${v.passenger_capacity}</span>
+              <span>💌 From $${v.base_price} CAD</span>
+            </div>
+            <a href="booking.html?vehicle=${v.id}" class="btn btn--gold btn--sm">Book Now</a>
+          </div>
+        </div>
+      `).join('');
+    })
+    .catch(() => { document.getElementById('fleetPreview').innerHTML = '<p style="color:#888">Fleet unavailable. <a href="fleet.html">View fleet</a>.</p>'; });
+</script>
+</body>
+</html>

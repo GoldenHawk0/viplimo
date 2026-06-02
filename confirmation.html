@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmed — VIP Limo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<nav class="nav" id="mainNav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">VIP LIMO</a>
+    <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="fleet.html">Fleet</a></li>
+      <li><a href="booking.html">Book a Ride</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="confirmation-section">
+  <div class="container">
+    <div class="confirmation-card">
+      <div class="confirmation-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h1>Booking Confirmed</h1>
+      <p class="confirmation-subtitle">Thank you for choosing VIP Limo. We will contact you shortly to confirm all details.</p>
+      <div class="confirmation-ref">
+        <span>Booking Reference</span>
+        <strong id="bookingRef">Loading…</strong>
+      </div>
+      <div class="confirmation-details" id="confirmationDetails"></div>
+      <p class="confirmation-note">A confirmation email has been sent to your email address. For any changes or enquiries, please contact us at <a href="tel:+14165550100">+1 (416) 555-0100</a> or <a href="mailto:reservations@viplimo.ca">reservations@viplimo.ca</a>.</p>
+      <a href="index.html" class="btn btn--gold">Return Home</a>
+    </div>
+  </div>
+</section>
+
+<script src="assets/js/main.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const ref = params.get('ref');
+  if (ref) {
+    document.getElementById('bookingRef').textContent = ref;
+    fetch('/api/bookings/ref/' + ref)
+      .then(r => r.json())
+      .then(data => {
+        if (data.booking) {
+          const b = data.booking;
+          document.getElementById('confirmationDetails').innerHTML = `
+            <div class="detail-row"><span>Vehicle</span><strong>${b.vehicle_name || 'N/A'}</strong></div>
+            <div class="detail-row"><span>Pickup</span><strong>${b.pickup_address}</strong></div>
+            <div class="detail-row"><span>Date &amp; Time</span><strong>${new Date(b.pickup_datetime).toLocaleString('en-CA', {dateStyle:'long', timeStyle:'short'})}</strong></div>
+            <div class="detail-row"><span>Trip Type</span><strong>${b.trip_type}</strong></div>
+            <div class="detail-row"><span>Total (incl. HST)</span><strong>$${parseFloat(b.grand_total).toFixed(2)} CAD</strong></div>
+            <div class="detail-row"><span>Payment</span><strong>${b.payment_method}</strong></div>
+          `;
+        }
+      })
+      .catch(() => {});
+  } else {
+    document.getElementById('bookingRef').textContent = 'N/A';
+  }
+</script>
+</body>
+</html>

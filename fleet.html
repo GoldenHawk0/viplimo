@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Fleet — VIP Limo</title>
+  <meta name="description" content="Browse VIP Limo's luxury fleet. Executive sedans, SUVs, and sprinter vans available in Toronto.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<nav class="nav" id="mainNav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">VIP LIMO</a>
+    <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="fleet.html" class="active">Fleet</a></li>
+      <li><a href="booking.html">Book a Ride</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="booking.html" class="nav__cta">Reserve Now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="page-hero page-hero--sm">
+  <div class="page-hero__overlay"></div>
+  <div class="page-hero__content">
+    <p class="hero__eyebrow">Handpicked Excellence</p>
+    <h1>Our Luxury Fleet</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div id="fleetGrid" class="fleet-grid">
+      <div class="loading-state">Loading fleet…</div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <span class="footer__logo">VIP LIMO</span>
+        <p>Toronto’s premier luxury chauffeured transportation service.</p>
+      </div>
+      <div class="footer__links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="fleet.html">Our Fleet</a></li>
+          <li><a href="booking.html">Book a Ride</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </div>
+      <div class="footer__contact">
+        <h4>Contact</h4>
+        <p><a href="tel:+14165550100">+1 (416) 555-0100</a></p>
+        <p><a href="mailto:reservations@viplimo.ca">reservations@viplimo.ca</a></p>
+      </div>
+    </div>
+    <div class="footer__bottom"><p>&copy; 2025 VIP Limo. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+  fetch('/api/vehicles')
+    .then(r => r.json())
+    .then(data => {
+      const grid = document.getElementById('fleetGrid');
+      if (!data.vehicles || !data.vehicles.length) {
+        grid.innerHTML = '<p class="text-center">Fleet information coming soon.</p>';
+        return;
+      }
+      grid.innerHTML = data.vehicles.map(v => {
+        const features = v.features ? v.features.split(',').map(f => `<span class="feature-tag">${f.trim()}</span>`).join('') : '';
+        const available = v.is_available;
+        return `
+        <div class="vehicle-card vehicle-card--full ${!available ? 'vehicle-card--unavailable' : ''}">
+          <div class="vehicle-card__img">
+            ${v.image_filename ? `<img src="/assets/img/${v.image_filename}" alt="${v.name}" loading="lazy">` : '<div class="vehicle-card__img-placeholder"></div>'}
+            ${!available ? '<div class="unavailable-badge">Currently Unavailable</div>' : ''}
+          </div>
+          <div class="vehicle-card__body">
+            <span class="vehicle-card__category">${v.category}</span>
+            <h3>${v.name}</h3>
+            <p>${v.short_description}</p>
+            <div class="vehicle-card__features">${features}</div>
+            <div class="vehicle-card__meta">
+              <span>👥 Up to ${v.passenger_capacity} passengers</span>
+              <span>🧳 ${v.luggage_capacity} luggage pieces</span>
+              <span>💰 From $${v.base_price} CAD</span>
+            </div>
+            ${available ? `<a href="booking.html?vehicle=${v.id}" class="btn btn--gold btn--sm">Book This Vehicle</a>` : '<button class="btn btn--disabled btn--sm" disabled>Unavailable</button>'}
+          </div>
+        </div>`;
+      }).join('');
+    })
+    .catch(() => { document.getElementById('fleetGrid').innerHTML = '<p>Unable to load fleet at this time.</p>'; });
+</script>
+</body>
+</html>
