@@ -1,0 +1,6 @@
+node_modules/
+server/db/database.sqlite
+server/config/settings.json
+*.env
+.DS_Store
+Thumbs.db
